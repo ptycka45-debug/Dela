@@ -63,7 +63,7 @@
 </head>
 <body class="min-h-screen pb-12">
 
-  <!-- Шапка с тремя кнопками переключения страниц: [ На день ] [ Категории ] [ Отложенные ] -->
+  <!-- Шапка с тремя кнопками переключения страниц -->
   <header style="background-color: #222D39;" class="text-white shadow-md">
     <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 space-y-2">
       <div class="flex items-center justify-between gap-2">
@@ -119,7 +119,7 @@
 
   <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-2.5 space-y-2.5">
 
-    <!-- Листание по дням: [ < ] [ 20.11.2026 · пт v ] [ > ] + Сегодня -->
+    <!-- Листание по дням -->
     <div id="dateNavBar" class="flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5 flex-1 min-w-0">
         <button
@@ -173,7 +173,7 @@
     <!-- ВКЛАДКА 1: ДЕЛА НА ДЕНЬ -->
     <div id="mainTab_day" class="space-y-2.5">
 
-      <!-- КОМПАКТНЫЙ БЛОК ДОБАВЛЕНИЯ ДЕЛА СВЕРХУ НА ВИДУ -->
+      <!-- БЛОК ДОБАВЛЕНИЯ ДЕЛА -->
       <section id="taskFormCard" style="background-color: #ffffff; border-color: #9CD7E6;" class="rounded-2xl p-3 shadow-xs border-2 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <span id="formTitle" style="color: #222D39;" class="text-xs sm:text-sm font-extrabold">Добавить дело</span>
@@ -182,7 +182,7 @@
           </button>
         </div>
 
-        <!-- Строка 1: Что нужно сделать (многострочный ввод + автонумерация по Enter) -->
+        <!-- Строка 1: Что нужно сделать -->
         <textarea
           id="taskTextInput"
           rows="2"
@@ -201,7 +201,10 @@
             style="background-color: #EBD8C6; border-color: #9CD7E6; color: #222D39;"
             class="flex-1 min-w-0 h-9 px-3 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-between gap-2 text-left transition"
           >
-            <span id="selectedCategoryLabel" class="truncate">Без категории</span>
+            <span class="flex items-center gap-2 min-w-0">
+              <span id="selectedCategoryColorDot" class="w-3 h-3 rounded-full shrink-0 hidden border border-black/20"></span>
+              <span id="selectedCategoryLabel" class="truncate">Без категории</span>
+            </span>
             <svg style="color: #222D39;" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
@@ -217,7 +220,7 @@
           </button>
         </div>
 
-        <!-- Строка 3: Важность + окошко прикрепления 📌 справа в том же ряду -->
+        <!-- Строка 3: Важность + прикрепление 📌 -->
         <div class="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
           <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <button type="button" onclick="selectPriority('high')" class="inline-flex items-center gap-1.5 text-xs font-extrabold cursor-pointer select-none">
@@ -247,9 +250,15 @@
             <span>📌</span>
           </button>
         </div>
+
+        <!-- Строка 4: Выбор цвета подсветки строчки -->
+        <div class="flex items-center justify-between gap-2 pt-1 border-t" style="border-color: #EBD8C6;">
+          <span style="color: #777792;" class="text-xs font-extrabold shrink-0">Подсветка строки:</span>
+          <div id="rowHighlightPalette" class="flex items-center gap-1.5 flex-wrap justify-end"></div>
+        </div>
       </section>
 
-      <!-- КОМПАКТНЫЙ ПОСТРОЧНЫЙ СПИСОК ДЕЛ НА ДЕНЬ НИЖЕ -->
+      <!-- СПИСОК ДЕЛ НА ДЕНЬ -->
       <section style="background-color: #ffffff; border-color: #9CD7E6;" class="rounded-2xl p-3 shadow-xs border-2 space-y-2">
         <div class="flex items-center justify-between gap-2 pb-1.5 border-b" style="border-color: #EBD8C6;">
           <div id="listDayHeading" style="color: #222D39;" class="text-sm font-extrabold">
@@ -265,9 +274,8 @@
 
     </div><!-- /#mainTab_day -->
 
-    <!-- ВКЛАДКА 2: СПИСОК ПО КАТЕГОРИЯМ (ВЫБОР ОДНОЙ ИЛИ НЕСКОЛЬКИХ КАТЕГОРИЙ ВВЕРХУ, СПИСОК ДЕЛ ВНИЗУ) -->
+    <!-- ВКЛАДКА 2: СПИСОК ПО КАТЕГОРИЯМ -->
     <div id="mainTab_categories" class="space-y-2.5 hidden">
-      <!-- Верхний блок выбора категорий (мультивыбор) -->
       <section style="background-color: #ffffff; border-color: #9CD7E6;" class="rounded-2xl p-3 shadow-xs border-2 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <span style="color: #222D39;" class="text-xs sm:text-sm font-extrabold">Выбор категорий (можно несколько)</span>
@@ -284,7 +292,6 @@
         <div id="categoryFilterChips" class="flex flex-wrap gap-1.5"></div>
       </section>
 
-      <!-- Нижний блок: список дел выбранных категорий -->
       <section style="background-color: #ffffff; border-color: #9CD7E6;" class="rounded-2xl p-3 shadow-xs border-2 space-y-2">
         <div class="flex items-center justify-between gap-2 pb-1.5 border-b" style="border-color: #EBD8C6;">
           <div id="catViewHeading" style="color: #222D39;" class="text-sm font-extrabold truncate">
@@ -343,10 +350,10 @@
   <div id="categoryModal" style="background-color: rgba(34, 45, 57, 0.55);" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div style="background-color: #ffffff; border-color: #9CD7E6;" class="rounded-3xl max-w-md w-full shadow-2xl border-2 overflow-hidden flex flex-col max-h-[82vh]">
 
-      <!-- Список вариантов для выбора (Без категории + все категории с кружочками) -->
+      <!-- Список вариантов для выбора -->
       <div id="categoryPickerList" class="overflow-y-auto divide-y flex-1" style="border-color: #EBD8C6;"></div>
 
-      <!-- Панель добавления новой категории (открывается по кнопке «Добавить / удалить категорию») -->
+      <!-- Панель добавления новой категории с выбором цвета полоски -->
       <div id="addCategoryInlineBox" style="background-color: #EBD8C6; border-color: #9CD7E6;" class="hidden p-3 border-t space-y-2">
         <div class="flex items-center gap-2">
           <input
@@ -366,9 +373,13 @@
             ОК
           </button>
         </div>
+        <div class="flex items-center justify-between gap-2">
+          <span style="color: #222D39;" class="text-xs font-extrabold">Цвет полоски:</span>
+          <div id="newCategoryColorPalette" class="flex items-center gap-1.5 flex-wrap"></div>
+        </div>
       </div>
 
-      <!-- Нижняя строка окна с кнопкой «Добавить / удалить категорию» -->
+      <!-- Нижняя строка окна -->
       <div style="background-color: #f8efe6; border-color: #9CD7E6;" class="p-3 border-t flex items-center justify-between gap-2">
         <button
           id="toggleAddDelCatBtn"
@@ -394,21 +405,133 @@
   <script>
     const TASKS_STORAGE_KEY = 'daily_tasks_items_v3';
     const CATS_STORAGE_KEY = 'daily_tasks_categories_v2';
+    const CAT_COLORS_STORAGE_KEY = 'daily_tasks_category_colors_v1';
 
     const DEFAULT_CATEGORIES = ['купить', 'авито', 'идея', 'сказать', 'дом', 'авто'];
     const WEEKDAYS_SHORT_RU = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
 
+    // Палитра подсветки строчек (мягкие читаемые оттенки)
+    const ROW_HIGHLIGHT_COLORS = [
+      { id: '', label: 'Без подсветки', bg: '#ffffff', border: '#9CD7E6' },
+      { id: 'yellow', label: 'Жёлтый', bg: '#FEF5D4', border: '#E6C25A' },
+      { id: 'blue', label: 'Голубой', bg: '#E3F3FC', border: '#5BB2EE' },
+      { id: 'pink', label: 'Розовый', bg: '#FDE8EF', border: '#E48BA8' },
+      { id: 'mint', label: 'Мятный', bg: '#E5F6EC', border: '#6BBF92' },
+      { id: 'lilac', label: 'Сиреневый', bg: '#F2E8FA', border: '#B27CE0' },
+      { id: 'peach', label: 'Персиковый', bg: '#FDECE0', border: '#E59A6B' }
+    ];
+
+    // Цвета полосок для категорий
+    const CATEGORY_STRIPE_PALETTE = [
+      '#219BCA', // океан
+      '#8F3AA4', // фиолетовый
+      '#CE8F3D', // охра
+      '#2E9E6B', // изумрудный
+      '#D9534F', // кораллово-красный
+      '#5B6AD0', // индиго
+      '#D6689B', // малиновый
+      '#4E8A3E', // травяной
+      '#E07A38', // терракотовый
+      '#457B9D'  // стальной синий
+    ];
+
+    const DEFAULT_CATEGORY_COLOR_MAP = {
+      'купить': '#2E9E6B',
+      'авито': '#219BCA',
+      'идея': '#CE8F3D',
+      'сказать': '#8F3AA4',
+      'дом': '#E07A38',
+      'авто': '#5B6AD0'
+    };
+
     let tasks = [];
     let categories = [];
+    let categoryColors = {};
     let selectedDate = getTodayISO();
     let selectedPriority = 'medium';
     let selectedPinned = false;
     let selectedCategory = '';
-    let selectedFilterCategories = []; // пустой массив = показать все
+    let selectedHighlight = '';
+    let newCategorySelectedColor = CATEGORY_STRIPE_PALETTE[0];
+    let selectedFilterCategories = [];
     let categoryManageMode = false;
     let editingTaskId = null;
     let activeMainTab = 'day';
     let deferredPrompt = null;
+
+    function getCategoryStripeColor(catName) {
+      const clean = (catName || '').trim();
+      if (!clean) return 'transparent';
+      if (categoryColors[clean]) return categoryColors[clean];
+      if (DEFAULT_CATEGORY_COLOR_MAP[clean.toLowerCase()]) {
+        return DEFAULT_CATEGORY_COLOR_MAP[clean.toLowerCase()];
+      }
+      // Детерминированный выбор цвета из палитры по названию категории
+      let hash = 0;
+      for (let i = 0; i < clean.length; i++) {
+        hash = clean.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const idx = Math.abs(hash) % CATEGORY_STRIPE_PALETTE.length;
+      return CATEGORY_STRIPE_PALETTE[idx];
+    }
+
+    function getHighlightBg(highlightId, isDone) {
+      if (highlightId) {
+        const found = ROW_HIGHLIGHT_COLORS.find(c => c.id === highlightId);
+        if (found && found.id !== '') return found.bg;
+      }
+      return isDone ? '#f2f6ee' : 'transparent';
+    }
+
+    function renderRowHighlightPalette() {
+      const box = document.getElementById('rowHighlightPalette');
+      if (!box) return;
+
+      box.innerHTML = ROW_HIGHLIGHT_COLORS.map(c => {
+        const active = selectedHighlight === c.id;
+        const isNone = c.id === '';
+        return `
+          <button
+            type="button"
+            onclick="selectRowHighlight('${c.id}')"
+            title="${c.label}"
+            aria-label="${c.label}"
+            style="background-color: ${c.bg}; border-color: ${active ? '#222D39' : c.border}; box-shadow: ${active ? '0 0 0 2px #222D39' : 'none'};"
+            class="w-6 h-6 rounded-full border-2 flex items-center justify-center transition shrink-0"
+          >
+            ${isNone ? '<span style="color: #777792;" class="text-[11px] font-black leading-none">∅</span>' : (active ? '<span style="color: #222D39;" class="text-[11px] font-black leading-none">✓</span>' : '')}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectRowHighlight(colorId) {
+      selectedHighlight = colorId || '';
+      renderRowHighlightPalette();
+    }
+
+    function renderNewCategoryColorPalette() {
+      const box = document.getElementById('newCategoryColorPalette');
+      if (!box) return;
+
+      box.innerHTML = CATEGORY_STRIPE_PALETTE.map(hex => {
+        const active = newCategorySelectedColor === hex;
+        return `
+          <button
+            type="button"
+            onclick="selectNewCategoryColor('${hex}')"
+            style="background-color: ${hex}; border-color: ${active ? '#222D39' : '#ffffff'}; box-shadow: ${active ? '0 0 0 2px #222D39' : 'none'};"
+            class="w-5 h-5 rounded-full border-2 transition shrink-0"
+            aria-label="Цвет ${hex}"
+          ></button>
+        `;
+      }).join('');
+    }
+
+    function selectNewCategoryColor(hex) {
+      newCategorySelectedColor = hex;
+      renderNewCategoryColorPalette();
+    }
 
     function handleTaskInputKeydown(event) {
       if (event.key !== 'Enter') return;
@@ -496,16 +619,78 @@
       renderCategoryFilterView();
     }
 
+    function buildTaskRowHTML(t, options = {}) {
+      const { showDate = false, editHandler = 'startEditTask', rightActionType = 'defer' } = options;
+      const stripeColor = getCategoryStripeColor(t.category);
+      const hasCategory = !!(t.category && t.category.trim());
+      const rowBg = getHighlightBg(t.highlight, t.done);
+      const cleanText = escapeHtml(t.text).trim();
+
+      const leftActionBtn = rightActionType === 'return'
+        ? `<button
+            onclick="returnTaskToDay(${t.id})"
+            style="background-color: #9CD7E6; color: #222D39; border-color: #219BCA;"
+            class="h-7 px-2 rounded-lg text-xs font-extrabold border flex items-center justify-center transition"
+            title="Вернуть в дела на выбранный день"
+          >↩</button>`
+        : `<button
+            onclick="moveTaskToDeferred(${t.id})"
+            style="background-color: #f8efe6; color: #222D39; border-color: #9CD7E6;"
+            class="w-7 h-7 rounded-lg text-xs font-extrabold border flex items-center justify-center transition"
+            title="Отложить"
+            aria-label="Отложить"
+          >⏳</button>`;
+
+      return `<div
+        style="background-color: ${rowBg}; border-color: #EBD8C6; border-left: 5px solid ${hasCategory ? stripeColor : 'transparent'};"
+        class="py-2 pl-2 pr-1 flex items-center justify-between gap-2 transition rounded-r-lg"
+      >
+        <div class="flex flex-col items-center justify-center shrink-0 w-10">
+          ${priorityIcon(t.priority)}
+          ${hasCategory ? `<span style="background-color: ${stripeColor}18; color: ${stripeColor}; border-color: ${stripeColor};" class="mt-0.5 px-1 rounded text-[9px] font-extrabold border leading-tight truncate max-w-full">${escapeHtml(t.category)}</span>` : ''}
+        </div>
+
+        <button
+          onclick="toggleTaskDone(${t.id})"
+          style="background-color: ${t.done ? '#9DAF8A' : '#ffffff'}; border-color: ${t.done ? '#697d55' : '#222D39'}; color: #ffffff;"
+          class="w-[18px] h-[18px] rounded border-2 flex items-center justify-center shrink-0 transition"
+          title="Отметить выполнение"
+        >${t.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}</button>
+
+        <div
+          onclick="${editHandler}(${t.id})"
+          class="min-w-0 flex-1 cursor-pointer flex items-center gap-1.5"
+          title="Нажмите, чтобы отредактировать"
+        >
+          <span
+            style="color: ${t.done ? '#777792' : '#222D39'};"
+            class="block whitespace-pre-line text-[13px] sm:text-sm font-bold leading-snug ${t.done ? 'line-through' : ''}"
+          >${cleanText}${showDate && t.date && t.date !== getTodayISO() ? ` <span style="color: #777792;" class="text-[11px] font-semibold">(${formatRuDate(t.date)})</span>` : ''}${t.pinnedToDay ? ` <span title="Прикреплено ко дню" style="color: #219BCA;" class="text-xs font-black">📌</span>` : ''}</span>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          ${leftActionBtn}
+          <button
+            onclick="deleteTask(${t.id})"
+            style="background-color: #ffffff; color: #77322A; border-color: #77322A;"
+            class="w-7 h-7 rounded-lg text-xs font-extrabold border flex items-center justify-center transition"
+            title="Удалить"
+            aria-label="Удалить"
+          >✕</button>
+        </div>
+      </div>`;
+    }
+
     function renderCategoryFilterView() {
       const chipsBox = document.getElementById('categoryFilterChips');
       if (!chipsBox) return;
 
-      // Кнопки-чипы всех категорий + "Без категории" для мультивыбора
       const options = [...categories, '__none__'];
 
       chipsBox.innerHTML = options.map(opt => {
         const isNone = opt === '__none__';
         const label = isNone ? 'Без категории' : opt;
+        const stripe = isNone ? '#777792' : getCategoryStripeColor(opt);
         const active = selectedFilterCategories.includes(opt);
         const escapedJs = escapeHtml(opt).replace(/'/g, "\\'");
 
@@ -513,18 +698,14 @@
           <button
             type="button"
             onclick="toggleFilterCategory('${escapedJs}')"
-            style="background-color: ${active ? '#8F3AA4' : '#EBD8C6'}; color: ${active ? '#ffffff' : '#222D39'}; border-color: ${active ? '#222D39' : '#9CD7E6'};"
+            style="background-color: ${active ? stripe : '#f8efe6'}; color: ${active ? '#ffffff' : '#222D39'}; border-color: ${stripe}; border-left-width: 5px;"
             class="px-2.5 py-1 rounded-xl border text-xs font-extrabold transition flex items-center gap-1.5"
           >
-            <span style="width: 12px; height: 12px; border-radius: 9999px; border: 1.5px solid ${active ? '#ffffff' : '#222D39'}; background-color: ${active ? '#9DAF8A' : '#ffffff'}; display: inline-flex; align-items: center; justify-content: center;">
-              ${active ? '<span style="width: 5px; height: 5px; border-radius: 9999px; background-color: #222D39;"></span>' : ''}
-            </span>
             <span>${escapeHtml(label)}</span>
           </button>
         `;
       }).join('');
 
-      // Фильтрация всех актуальных (неотложенных) задач по выбранным категориям
       let matching = tasks.filter(t => !t.deferred);
       if (selectedFilterCategories.length > 0) {
         matching = matching.filter(t => {
@@ -559,71 +740,11 @@
       }
 
       const sorted = [...matching].sort(compareTasksCustom);
-
-      container.innerHTML = sorted.map(t => `
-        <div
-          style="background-color: ${t.done ? '#f2f6ee' : 'transparent'}; border-color: #EBD8C6;"
-          class="py-1.5 px-0.5 flex items-center justify-between gap-1.5 transition"
-        >
-          <!-- Столбик 1: кружок важности + мелкая плашка категории под ним -->
-          <div class="flex flex-col items-center shrink-0 w-9">
-            ${priorityIcon(t.priority)}
-            ${t.category ? `
-              <span style="background-color: #f3e6f7; color: #8F3AA4; border-color: #8F3AA4;" class="mt-0.5 px-1 rounded text-[8px] font-extrabold border leading-tight truncate max-w-full">
-                ${escapeHtml(t.category)}
-              </span>
-            ` : ''}
-          </div>
-
-          <!-- Столбик 2: окошко выполнения -->
-          <button
-            onclick="toggleTaskDone(${t.id})"
-            style="background-color: ${t.done ? '#9DAF8A' : '#ffffff'}; border-color: ${t.done ? '#697d55' : '#222D39'}; color: #ffffff;"
-            class="w-4 h-4 rounded border-2 flex items-center justify-center shrink-0 transition"
-            title="Отметить выполнение"
-          >
-            ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-          </button>
-
-          <!-- Текст дела + дата, если не сегодня -->
-          <div
-            onclick="editFromCategoryTab(${t.id})"
-            class="min-w-0 flex-1 cursor-pointer"
-            title="Нажмите, чтобы отредактировать"
-          >
-            <span
-              style="color: ${t.done ? '#777792' : '#222D39'};"
-              class="block whitespace-pre-line text-[11px] sm:text-xs font-bold leading-snug ${t.done ? 'line-through' : ''}"
-            >
-              ${escapeHtml(t.text)}
-            </span>
-            ${t.date && t.date !== getTodayISO() ? `<span style="color: #777792;" class="text-[10px] font-semibold">(${formatRuDate(t.date)})</span>` : ''}
-            ${t.pinnedToDay ? `<span title="Прикреплено ко дню" style="color: #219BCA;" class="ml-0.5 text-[10px] font-black">📌</span>` : ''}
-          </div>
-
-          <!-- Кнопки действий справа -->
-          <div class="flex items-center gap-1 shrink-0">
-            <button
-              onclick="moveTaskToDeferred(${t.id})"
-              style="background-color: #f8efe6; color: #222D39; border-color: #9CD7E6;"
-              class="w-6 h-6 rounded-lg text-[11px] font-extrabold border flex items-center justify-center transition"
-              title="Отложить"
-              aria-label="Отложить"
-            >
-              ⏳
-            </button>
-            <button
-              onclick="deleteTask(${t.id})"
-              style="background-color: #ffffff; color: #77322A; border-color: #77322A;"
-              class="w-6 h-6 rounded-lg text-[11px] font-extrabold border flex items-center justify-center transition"
-              title="Удалить"
-              aria-label="Удалить"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-      `).join('');
+      container.innerHTML = sorted.map(t => buildTaskRowHTML(t, {
+        showDate: true,
+        editHandler: 'editFromCategoryTab',
+        rightActionType: 'defer'
+      })).join('');
     }
 
     function editFromCategoryTab(id) {
@@ -697,64 +818,11 @@
       }
 
       const sorted = [...defTasks].sort(compareTasksCustom);
-
-      container.innerHTML = sorted.map(t => `
-        <div
-          style="background-color: ${t.done ? '#f2f6ee' : 'transparent'}; border-color: #EBD8C6;"
-          class="py-1.5 px-0.5 flex items-center justify-between gap-1.5 transition"
-        >
-          <div class="flex flex-col items-center shrink-0 w-9">
-            ${priorityIcon(t.priority)}
-            ${t.category ? `
-              <span style="background-color: #f3e6f7; color: #8F3AA4; border-color: #8F3AA4;" class="mt-0.5 px-1 rounded text-[8px] font-extrabold border leading-tight truncate max-w-full">
-                ${escapeHtml(t.category)}
-              </span>
-            ` : ''}
-          </div>
-
-          <button
-            onclick="toggleTaskDone(${t.id})"
-            style="background-color: ${t.done ? '#9DAF8A' : '#ffffff'}; border-color: ${t.done ? '#697d55' : '#222D39'}; color: #ffffff;"
-            class="w-4 h-4 rounded border-2 flex items-center justify-center shrink-0 transition"
-            title="Отметить выполнение"
-          >
-            ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-          </button>
-
-          <div
-            onclick="editFromCategoryTab(${t.id})"
-            class="min-w-0 flex-1 cursor-pointer"
-            title="Нажмите, чтобы отредактировать"
-          >
-            <span
-              style="color: ${t.done ? '#777792' : '#222D39'};"
-              class="block whitespace-pre-line text-[11px] sm:text-xs font-bold leading-snug ${t.done ? 'line-through' : ''}"
-            >
-              ${escapeHtml(t.text)}
-            </span>
-          </div>
-
-          <div class="flex items-center gap-1 shrink-0">
-            <button
-              onclick="returnTaskToDay(${t.id})"
-              style="background-color: #9CD7E6; color: #222D39; border-color: #219BCA;"
-              class="h-6 px-1.5 rounded-lg text-[10px] font-extrabold border flex items-center justify-center transition"
-              title="Вернуть в дела на выбранный день"
-            >
-              ↩
-            </button>
-            <button
-              onclick="deleteTask(${t.id})"
-              style="background-color: #ffffff; color: #77322A; border-color: #77322A;"
-              class="w-6 h-6 rounded-lg text-[11px] font-extrabold border flex items-center justify-center transition"
-              title="Удалить"
-              aria-label="Удалить"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-      `).join('');
+      container.innerHTML = sorted.map(t => buildTaskRowHTML(t, {
+        showDate: false,
+        editHandler: 'editFromCategoryTab',
+        rightActionType: 'return'
+      })).join('');
     }
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -821,16 +889,46 @@
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) {
             categories = parsed;
-            return;
+          } else {
+            categories = [...DEFAULT_CATEGORIES];
+          }
+        } else {
+          categories = [...DEFAULT_CATEGORIES];
+        }
+      } catch (e) {
+        categories = [...DEFAULT_CATEGORIES];
+      }
+
+      try {
+        const rawColors = localStorage.getItem(CAT_COLORS_STORAGE_KEY);
+        if (rawColors) {
+          const parsedColors = JSON.parse(rawColors);
+          if (parsedColors && typeof parsedColors === 'object') {
+            categoryColors = parsedColors;
           }
         }
       } catch (e) {}
-      categories = [...DEFAULT_CATEGORIES];
+
+      // Назначаем цвета по умолчанию для категорий, у которых цвет ещё не сохранён
+      let updated = false;
+      categories.forEach((c) => {
+        if (!categoryColors[c]) {
+          categoryColors[c] = getCategoryStripeColor(c);
+          updated = true;
+        }
+      });
+      if (updated) saveCategoryColors();
     }
 
     function saveCategories() {
       try {
         localStorage.setItem(CATS_STORAGE_KEY, JSON.stringify(categories));
+      } catch (e) {}
+    }
+
+    function saveCategoryColors() {
+      try {
+        localStorage.setItem(CAT_COLORS_STORAGE_KEY, JSON.stringify(categoryColors));
       } catch (e) {}
     }
 
@@ -917,8 +1015,23 @@
 
     function updateCategoryLabel() {
       const lbl = document.getElementById('selectedCategoryLabel');
+      const dot = document.getElementById('selectedCategoryColorDot');
+      const btn = document.getElementById('taskCategoryTriggerBtn');
       if (lbl) {
         lbl.textContent = selectedCategory ? selectedCategory : 'Без категории';
+      }
+      if (dot && btn) {
+        if (selectedCategory) {
+          const color = getCategoryStripeColor(selectedCategory);
+          dot.style.backgroundColor = color;
+          dot.classList.remove('hidden');
+          btn.style.borderLeftWidth = '5px';
+          btn.style.borderLeftColor = color;
+        } else {
+          dot.classList.add('hidden');
+          btn.style.borderLeftWidth = '1px';
+          btn.style.borderLeftColor = '#9CD7E6';
+        }
       }
     }
 
@@ -932,6 +1045,7 @@
       categoryManageMode = false;
       document.getElementById('addCategoryInlineBox').classList.add('hidden');
       document.getElementById('newCategoryInput').value = '';
+      renderNewCategoryColorPalette();
       renderCategoryPickerList();
       document.getElementById('categoryModal').classList.remove('hidden');
     }
@@ -946,6 +1060,7 @@
       const inlineBox = document.getElementById('addCategoryInlineBox');
       if (categoryManageMode) {
         inlineBox.classList.remove('hidden');
+        renderNewCategoryColorPalette();
         setTimeout(() => document.getElementById('newCategoryInput').focus(), 40);
       } else {
         inlineBox.classList.add('hidden');
@@ -961,11 +1076,15 @@
         categories.push(name);
         saveCategories();
       }
+      categoryColors[name] = newCategorySelectedColor;
+      saveCategoryColors();
+
       selectedCategory = name;
       updateCategoryLabel();
       inp.value = '';
       renderCategoryPickerList();
       renderCategoryFilterView();
+      renderTasksList();
     }
 
     function deleteCategory(idx) {
@@ -998,19 +1117,21 @@
 
       html += categories.map((c, idx) => {
         const isChecked = selectedCategory === c;
+        const stripe = getCategoryStripeColor(c);
         const escapedJs = escapeHtml(c).replace(/'/g, "\\'");
         return `
           <div
-            style="border-color: #EBD8C6; background-color: ${isChecked ? '#f8efe6' : '#ffffff'};"
+            style="border-color: #EBD8C6; background-color: ${isChecked ? '#f8efe6' : '#ffffff'}; border-left: 6px solid ${stripe};"
             class="px-4 py-3 flex items-center justify-between gap-2 transition"
           >
             <button
               type="button"
               onclick="pickCategory('${escapedJs}')"
               style="color: #222D39;"
-              class="flex-1 text-left text-sm sm:text-base font-extrabold truncate"
+              class="flex-1 text-left text-sm sm:text-base font-extrabold truncate flex items-center gap-2"
             >
-              ${escapeHtml(c)}
+              <span style="background-color: ${stripe};" class="w-3 h-3 rounded-full shrink-0"></span>
+              <span class="truncate">${escapeHtml(c)}</span>
             </button>
 
             <div class="flex items-center gap-2 shrink-0">
@@ -1057,6 +1178,7 @@
             text,
             priority: selectedPriority,
             category,
+            highlight: selectedHighlight,
             pinnedToDay: selectedPinned
           };
         }
@@ -1071,6 +1193,7 @@
           text,
           priority: selectedPriority,
           category,
+          highlight: selectedHighlight,
           pinnedToDay: selectedPinned,
           done: false,
           carriedFrom: null
@@ -1081,6 +1204,7 @@
       selectedCategory = '';
       updateCategoryLabel();
       selectPriority('medium');
+      selectRowHighlight('');
       selectedPinned = false;
       document.getElementById('pinDot').classList.remove('checked');
 
@@ -1093,6 +1217,10 @@
       if (!t) return;
       if (t.category && !categories.includes(t.category)) {
         categories.push(t.category);
+        if (!categoryColors[t.category]) {
+          categoryColors[t.category] = getCategoryStripeColor(t.category);
+          saveCategoryColors();
+        }
         saveCategories();
       }
 
@@ -1101,6 +1229,7 @@
       selectedCategory = t.category || '';
       updateCategoryLabel();
       selectPriority(t.priority || 'medium');
+      selectRowHighlight(t.highlight || '');
       selectedPinned = !!t.pinnedToDay;
       const pinDot = document.getElementById('pinDot');
       if (selectedPinned) pinDot.classList.add('checked');
@@ -1118,6 +1247,7 @@
       selectedCategory = '';
       updateCategoryLabel();
       selectPriority('medium');
+      selectRowHighlight('');
       selectedPinned = false;
       document.getElementById('pinDot').classList.remove('checked');
       document.getElementById('formTitle').textContent = 'Добавить дело';
@@ -1171,73 +1301,20 @@
         return;
       }
 
-      container.innerHTML = sorted.map(t => `
-        <div
-          style="background-color: ${t.done ? '#f2f6ee' : 'transparent'}; border-color: #EBD8C6;"
-          class="py-1.5 px-0.5 flex items-center justify-between gap-1.5 transition"
-        >
-          <div class="flex flex-col items-center shrink-0 w-9">
-            ${priorityIcon(t.priority)}
-            ${t.category ? `
-              <span style="background-color: #f3e6f7; color: #8F3AA4; border-color: #8F3AA4;" class="mt-0.5 px-1 rounded text-[8px] font-extrabold border leading-tight truncate max-w-full">
-                ${escapeHtml(t.category)}
-              </span>
-            ` : ''}
-          </div>
-
-          <button
-            onclick="toggleTaskDone(${t.id})"
-            style="background-color: ${t.done ? '#9DAF8A' : '#ffffff'}; border-color: ${t.done ? '#697d55' : '#222D39'}; color: #ffffff;"
-            class="w-4 h-4 rounded border-2 flex items-center justify-center shrink-0 transition"
-            title="Отметить выполнение"
-          >
-            ${t.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-          </button>
-
-          <div
-            onclick="startEditTask(${t.id})"
-            class="min-w-0 flex-1 cursor-pointer"
-            title="Нажмите, чтобы отредактировать"
-          >
-            <span
-              style="color: ${t.done ? '#777792' : '#222D39'};"
-              class="block whitespace-pre-line text-[11px] sm:text-xs font-bold leading-snug ${t.done ? 'line-through' : ''}"
-            >
-              ${escapeHtml(t.text)}
-            </span>
-            ${t.pinnedToDay ? `<span title="Прикреплено ко дню (не переносится)" style="color: #219BCA;" class="text-[10px] font-black">📌</span>` : ''}
-          </div>
-
-          <div class="flex items-center gap-1 shrink-0">
-            <button
-              onclick="moveTaskToDeferred(${t.id})"
-              style="background-color: #f8efe6; color: #222D39; border-color: #9CD7E6;"
-              class="w-6 h-6 rounded-lg text-[11px] font-extrabold border flex items-center justify-center transition"
-              title="Отложить"
-              aria-label="Отложить"
-            >
-              ⏳
-            </button>
-            <button
-              onclick="deleteTask(${t.id})"
-              style="background-color: #ffffff; color: #77322A; border-color: #77322A;"
-              class="w-6 h-6 rounded-lg text-[11px] font-extrabold border flex items-center justify-center transition"
-              title="Удалить"
-              aria-label="Удалить"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-      `).join('');
+      container.innerHTML = sorted.map(t => buildTaskRowHTML(t, {
+        showDate: false,
+        editHandler: 'startEditTask',
+        rightActionType: 'defer'
+      })).join('');
     }
 
     function exportBackupJSON() {
       const payload = {
         app: 'daily_tasks_tracker',
-        version: 6,
+        version: 7,
         exportedAt: new Date().toISOString(),
         categories,
+        categoryColors,
         tasks
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1264,6 +1341,10 @@
             categories = parsed.categories;
             saveCategories();
           }
+          if (parsed.categoryColors && typeof parsed.categoryColors === 'object') {
+            categoryColors = { ...categoryColors, ...parsed.categoryColors };
+            saveCategoryColors();
+          }
           rolloverUnfinishedTasks();
           updateCategoryLabel();
           renderAll();
@@ -1279,6 +1360,7 @@
     function renderAll() {
       updateDateHeader();
       updateCategoryLabel();
+      renderRowHighlightPalette();
       renderTasksList();
       renderCategoryFilterView();
       renderDeferredList();
@@ -1289,8 +1371,9 @@
     rolloverUnfinishedTasks();
     updateCategoryLabel();
     selectPriority('medium');
+    selectRowHighlight('');
     switchMainTab('day');
     renderAll();
   </script>
 </body>
-</html>
+  </html>
