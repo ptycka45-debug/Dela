@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-tasks-tracker-v16';
+const CACHE_NAME = 'daily-tasks-tracker-v17';
 const ASSETS = [
   './',
   './index.html',
